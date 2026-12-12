@@ -37,11 +37,12 @@ flowchart LR
 
 ## 八股对照表：每个版本要看小林 coding 面试篇的哪些题
 
-> **来源**：全部对照 [小林 coding 面试篇](https://xiaolincoding.com/interview/)，题目标题从官网逐字摘录（2026-12-09 核对）。
-> - **Python**：写的是 [python_learning_plan.md](./python_learning_plan.md) 中的题号（即 [Python面试题](https://xiaolincoding.com/interview/python.html)）。
-> - **其他面试篇**：原文没有题号，格式为「页面 → 章节 → 题目」。用到的页面有：[操作系统](https://xiaolincoding.com/interview/os.html)、[计算机网络](https://xiaolincoding.com/interview/network.html)、[MySQL](https://xiaolincoding.com/interview/mysql.html)、[Redis](https://xiaolincoding.com/interview/redis.html)、[消息队列](https://xiaolincoding.com/interview/mq.html)、[分布式](https://xiaolincoding.com/interview/cap.html)、[Docker](https://xiaolincoding.com/interview/docker.html)、[Linux命令](https://xiaolincoding.com/interview/linux.html)、[数据结构与算法](https://xiaolincoding.com/interview/data.html)。
+> **带勾选框的完整题号清单（含 23 套题库精确章节与题号）见 [taskhive_bagu_map.md](./taskhive_bagu_map.md)。**
 >
-> 标 ⭐ 的是**写这个版本时一定会碰到**的题，写代码之前就要看；其余的可以边写边补，或者做完这个版本后再系统复习。括号里是这道题和 TaskHive 的关系。
+> - **Python**：写的是 [python_learning_plan.md](./python_learning_plan.md) 中的题号（`04 Python 面试篇 · Python 面试题`）。
+> - **其他题库**：按目录中的「题库 → 章节 #题号 原题标题」对照，覆盖 `MySQL`、`Redis`、`操作系统`、`计算机网络`、`数据结构与算法`、`消息队列`、`分布式`、`系统设计`、`Git / Linux / Docker` 以及 `业务测试（接口测试）/ Python 自动化测试 / 性能测试`。
+>
+> 标 ⭐ 的是**写这个版本时一定会碰到**的题；括号里是这道题和 TaskHive 的关系。
 
 ### v0 单机版
 
@@ -50,7 +51,8 @@ flowchart LR
 | Python | ⭐ 4.1、4.2、4.4、4.5、4.6、4.8、4.9、4.10（函数对象、参数、作用域、闭包、装饰器）<br>⭐ 6.1、6.3、6.4、6.9（类；注册表放在类属性里会被多个实例共享；`__call__`）<br>⭐ 7.1–7.5（异常的捕获、保存与重新抛出）<br>⭐ 9.1–9.7、9.9（线程、GIL、锁、`Queue`、线程池、`Future`）<br>1.2、1.3、1.5、1.6（引用与拷贝）、4.3（可变默认参数） |
 | 操作系统 → 进程管理 | ⭐ 线程和进程的区别是什么？<br>⭐ 并发和并行有什么区别？（理解 GIL 下多线程是「并发」而不是「并行」）<br>⭐ 多线程是不是越多越好，太多会有什么问题？（`concurrency` 参数该设多大）<br>⭐ 线程间通讯有什么方式？<br>⭐ 条件变量为什么要配合互斥锁，还要用 while 判断条件？（`queue.Queue` 内部就是用「互斥锁 + 条件变量」实现的，M0.4 可以去读它的源码）<br>互斥锁和信号量有什么区别？<br>除了互斥锁你还知道什么锁？分别应用于什么场景？ |
 | 操作系统 → 锁 | ⭐ 为什么并发执行线程要加锁？<br>⭐ 死锁发生条件是什么？<br>⭐ 如何避免死锁？<br>死锁、活锁和饥饿有什么区别？ |
-| 数据结构与算法 → 数据结构 | 说一下队列和栈的区别<br>常见的队列有哪些及应用场景？ |
+| 数据结构与算法 → 数据结构 | `#5` 说一下队列和栈的区别<br>`#8` 常见的队列有哪些及应用场景？ |
+| Python 自动化测试 / Git | ⭐ `一、接口自动化 #6` 如何实现测试数据的参数化？（`@pytest.mark.parametrize`）、`#16` 如何实现并发测试？<br>`Git 命令 #4` 工作区域、`#21` `git tag`、`#23` `.gitignore` 不生效原因 |
 
 ### v1 跨进程
 
@@ -83,7 +85,7 @@ flowchart LR
 | MySQL → 其他 | 存储引擎 → 执行一条SQL请求的过程是什么？<br>性能调优 → mysql的explain有什么作用？、深分页为什么慢？怎么优化？（任务列表接口的分页） |
 | 计算机网络 → 应用层 | ⭐ HTTP常用的状态码？<br>⭐ HTTP层请求的类型有哪些？<br>⭐ GET和POST的使用场景，有哪些区别？<br>HTTP的长连接是什么？<br>为什么有HTTP协议了?还要用RPC?<br>HTTP长连接与WebSocket有什么区别？（如果想在页面上实时推送任务状态） |
 | 计算机网络 → 网络场景 | ⭐ 接口超时了，可以直接重试吗？（「触发运行」接口被重复调用时怎么办） |
-| 小林未覆盖 | RESTful 设计规范；ORM 的 N+1 问题；数据库连接池 |
+| 接口测试 / 系统设计 / Pytest | ⭐ `业务测试 → 六.接口测试 #3` 什么是RESTful API？它的核心原则是什么？<br>⭐ `业务测试 → 六.接口测试 #7` 什么是幂等性？哪些HTTP方法是幂等的？、`#26` 什么是Swagger/OpenAPI？<br>⭐ `系统设计 #15` 如何设计一个幂等接口？、`#14` 请求接口超时了怎么排查？<br>⭐ `Python 自动化测试 → 一、接口自动化 #8` Pytest的fixture在框架中如何应用？ |
 
 ### v4 容错（重中之重）
 
@@ -94,7 +96,7 @@ flowchart LR
 | 消息队列 → RabbitMQ / Kafka | RabbitMQ 的 Confirm、Return 和消费者 ACK 有什么区别？（什么时候 ACK）<br>RabbitMQ 的 prefetch 是什么，为什么不是越大越好？（Worker 一次领取多少个任务）<br>Kafka 的 offset 应该什么时候提交？自动提交有什么问题？（和「执行完才 ACK」是同一个问题） |
 | Redis → 场景 | ⭐ Redis Stream 怎么保证消息消费？消费者宕机怎么办？（**这道题就是 M4.1 + M4.3**） |
 | 计算机网络 | ⭐ 网络场景 → server a和server b，如何判断两个服务器正常连接？出错怎么办？（心跳）<br>⭐ 网络场景 → TCP 连接里，send 成功是不是说明对方收到数据了？（为什么必须在应用层做 ACK）<br>⭐ 应用层 → HTTP Keep-Alive 和 TCP Keepalive 有什么区别？（为什么不能依赖 TCP Keepalive 做心跳）<br>传输层 → TCP为什么可靠传输 |
-| 分布式 → 分布式组件 / 分布式事务 | ⭐ RPC 调用超时了，就代表服务端执行失败了吗？（任务超时，不代表任务没执行过——所以要幂等）<br>⭐ 分布式系统里的接口幂等怎么做？ |
+| 分布式 / 系统设计 | ⭐ `分布式组件 #2` RPC 调用超时了，就代表服务端执行失败了吗？（任务超时 ≠ 未执行，解释为何必须幂等）<br>⭐ `分布式事务 #6` 分布式系统里的接口幂等怎么做？<br>⭐ `系统设计 #16` 如何保证消息队列中的消息不丢失、不重复处理？<br>⭐ `系统设计 #6` 订单到了半个小时未支付就取消怎么实现？（对比定时轮询、ZSet 延迟队列、MQ 延迟消息） |
 | 操作系统 | ⭐ 进程管理 → 僵尸进程和孤儿进程有什么区别？（子进程执行任务后要回收）<br>⭐ 进程管理 → 多线程进程调用 fork，有什么需要注意的？（`multiprocessing` 的 `fork` 和 `spawn` 怎么选）<br>内存管理 → fork()会复制哪些东西？、介绍copy on write(写时复制)<br>内存管理 → 内存泄漏和内存溢出有什么区别？ |
 
 ### v5 定时 + 高可用
@@ -107,7 +109,7 @@ flowchart LR
 | Redis | ⭐ 事务 → 如何实现redis 原子性？（M5.4 的 Lua 脚本）<br>⭐ 集群 → 哨兵机制原理是什么？<br>⭐ 集群 → Redis 脑裂是什么？怎么降低影响？<br>事务 → WATCH 是怎么实现乐观锁的？<br>集群 → Redis主从同步中的增量和完全同步怎么实现？<br>场景 → Redis分布式锁的实现原理？什么场景下用到分布式锁？、分布式锁过期了，但业务还没执行完，怎么办？、Redis 主从切换会让分布式锁失效吗？Redlock 怎么处理？（和「分布式」页的分布式锁题内容重叠，看一遍即可） |
 | MySQL → SQL基础 | ⭐ MySQL如何避免重复插入数据？（M5.2：用唯一索引防止同一时间点重复触发）<br>如何用 MySQL 实现一个可重入的锁？（了解：不用 Redis，也能用数据库做选主） |
 | 数据结构与算法 → 数据结构 | 堆是什么？、堆的常见操作复杂度是多少？为什么建堆是 O(n)？（Scheduler 可以用最小堆找出「下一个最早要触发的工作流」） |
-| 小林未覆盖 | fencing token；时钟漂移（推荐：Martin Kleppmann 的文章《How to do distributed locking》，以及 Redis 作者 antirez 对它的回应） |
+| 系统设计 / 接口测试 | `系统设计 #9` 如何设计一个可重入的分布式锁，用什么结构设计？<br>⭐ `业务测试 → 六.接口测试 #14` / `Python 自动化测试 → 一、接口自动化 #14` Mock 测试（注入假时钟测 Cron）<br>*（拓展补充）* fencing token 与时钟漂移（推荐阅读 Martin Kleppmann《How to do distributed locking》） |
 
 ### v6 工程化
 
@@ -119,7 +121,7 @@ flowchart LR
 | 操作系统 → 内存管理 | ⭐ free 之后，内存一定会还给操作系统吗？（看完就能回答 Python 11.6：为什么删除对象后进程的内存不下降）<br>⭐ malloc 申请成功，就一定分配了物理内存吗？<br>操作系统内存不足的时候会发生什么？（OOM：Worker 进程为什么会被系统杀掉） |
 | Redis | ⭐ 事务 → Pipeline 是什么？它能保证原子性吗？（压测时用管道批量提交任务）<br>场景 → Redis的大Key问题是什么？（任务结果过大时会出什么问题）<br>场景 → Redis 突然变慢了，怎么排查？ |
 | 消息队列 → 消息队列场景 | ⭐ 怎么判断消息队列是否健康，需要监控哪些指标？（M6.4 的 Prometheus 指标该暴露哪些） |
-| 小林未覆盖 | QPS、P99 延迟与压测方法；Prometheus 的拉取模型；pytest 的 fixture 和 mock |
+| 性能测试面试题 | ⭐ `二、性能测试基础理论 #4` TPS与QPS区别、`#5` 响应时间、`#9` 吞吐量、`#10` 性能拐点、`#15` 长尾请求（P99 延迟）、`#18` 预热<br>⭐ `三、性能测试监控 #2` Grafana+Prometheus+Exporter监控原理是什么？、`#8` 监控Redis、`#18` 监控消息队列<br>⭐ `四、性能测试瓶颈分析 #1` TPS上不去怎么排查、`#7` 内存持续增长、`#11` 数据库连接池不够、`#15` MQ堆积、`#16` 线程池配置不合理 |
 
 ### 不绑定具体版本的题
 
@@ -332,4 +334,6 @@ app.shutdown()         # 等待已提交的任务执行完，再退出
 
 | 里程碑 | 开始日期 | 完成日期 | 备注 |
 |---|---|---|---|
-| M0.1 | | | |
+| M0.1 | 2026-12-09 | 2026-12-09 | 完成 `TaskHive` 实例级注册表与无参 `@app.task` |
+| M0.2 | 2026-12-10 | 2026-12-10 | 完成 `Task` 包装类与三种写法兼容的带参 `@app.task` |
+| M0.5 | 2026-12-11 | 2026-12-11 | 完成 `AsyncResult`（Task 3）：状态流转、阻塞等待超时与异常重抛 |

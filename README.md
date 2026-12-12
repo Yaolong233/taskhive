@@ -8,6 +8,9 @@
 |---|---|
 | `docs/taskhive_design.md` | TaskHive 设计文档 |
 | `docs/taskhive_roadmap.md` | TaskHive 开发路线图（里程碑 + 验收标准） |
+| `docs/taskhive_bagu_map.md` | TaskHive 关联八股清单（对照小林 23 套题库精确题号） |
+| `docs/bagu_30day_plan.md` | 30 天八股攻坚打卡计划（带项目挂钩详解） |
+| `docs/v0_tasks.md` | v0 单机版开发任务单（Task 1 ~ Task 8） |
 | `docs/python_learning_plan.md` | Python 学习计划（8 周） |
 | `learn/` | 学习阶段的练习代码 |
 | `src/taskhive/` | TaskHive 项目代码 |
