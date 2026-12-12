@@ -2,6 +2,8 @@
 
 from functools import update_wrapper
 
+from taskhive.sdk.result import AsyncResult
+
 
 class Task:
     """给普通函数套上一层外壳，用来保存任务配置（名称、重试次数）并提供异步提交入口。"""
@@ -26,6 +28,10 @@ class Task:
     def __call__(self, *args, **kwargs):
         """让 Task 实例依然可以像普通函数一样直接同步调用：add(1, 2)。"""
         return self.func(*args, **kwargs)
+
+    def delay(self, *args, **kwargs) -> AsyncResult:
+        """异步提交任务到后台线程池执行，立即返回 AsyncResult 结果句柄。"""
+        return self.app._submit(self, *args, **kwargs)
 
     def __repr__(self) -> str:
         return f"<Task name={self.name!r} retries={self.retries}>"

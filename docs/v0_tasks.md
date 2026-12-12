@@ -88,7 +88,7 @@ tests/
 
 ---
 
-### [ ] Task 4：手写线程池执行器与 `.delay()` 异步提交（对应 M0.3 后半、M0.4）
+### [x] Task 4：手写线程池执行器与 `.delay()` 异步提交（对应 M0.3 后半、M0.4）
 
 - **涉及文件**：`src/taskhive/sdk/executor.py`、`src/taskhive/sdk/task.py`、`src/taskhive/sdk/app.py`、`tests/test_v0_execution.py`
 - **对应八股**：

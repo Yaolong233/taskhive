@@ -1,16 +1,19 @@
 """TaskHive 应用核心类与任务注册表。"""
 
+from taskhive.sdk.executor import ManualThreadPoolExecutor
+from taskhive.sdk.result import AsyncResult
 from taskhive.sdk.task import Task
 
 
 class TaskHive:
-    """TaskHive 总管家：维护当前应用的任务花名册与并发配置。"""
+    """TaskHive 总管家：维护当前应用的任务花名册与后台执行器。"""
 
     def __init__(self, concurrency: int = 4) -> None:
         if isinstance(concurrency, bool) or not isinstance(concurrency, int) or concurrency < 1:
             raise ValueError("concurrency must be an integer >= 1")
         self.concurrency = concurrency
         self._tasks: dict[str, Task] = {}
+        self._executor = ManualThreadPoolExecutor(concurrency=concurrency)
 
     @property
     def tasks(self) -> dict[str, Task]:
@@ -46,3 +49,7 @@ class TaskHive:
     def get_task(self, name: str) -> Task:
         """按任务名查找已注册的 Task，不存在时抛出 KeyError。"""
         return self._tasks[name]
+
+    def _submit(self, task: Task, *args, **kwargs) -> AsyncResult:
+        """内部提交入口：将任务交给后台执行器排队执行。"""
+        return self._executor.submit(task, *args, **kwargs)
