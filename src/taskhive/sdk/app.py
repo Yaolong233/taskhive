@@ -1,0 +1,48 @@
+"""TaskHive 应用核心类与任务注册表。"""
+
+from taskhive.sdk.task import Task
+
+
+class TaskHive:
+    """TaskHive 总管家：维护当前应用的任务花名册与并发配置。"""
+
+    def __init__(self, concurrency: int = 4) -> None:
+        if isinstance(concurrency, bool) or not isinstance(concurrency, int) or concurrency < 1:
+            raise ValueError("concurrency must be an integer >= 1")
+        self.concurrency = concurrency
+        self._tasks: dict[str, Task] = {}
+
+    @property
+    def tasks(self) -> dict[str, Task]:
+        """返回已注册任务字典的浅拷贝，防止外部直接篡改内部注册表。"""
+        return dict(self._tasks)
+
+    def task(self, func=None, *, name: str | None = None, retries: int = 0):
+        """将函数注册为 Task 对象的装饰器。
+
+        兼容三种写法：
+        1. @app.task
+        2. @app.task()
+        3. @app.task(name="custom_name", retries=3)
+        """
+        if isinstance(retries, bool) or not isinstance(retries, int) or retries < 0:
+            raise ValueError("retries must be an integer >= 0")
+        if name is not None and (not isinstance(name, str) or not name.strip()):
+            raise ValueError("task name must be a non-empty string")
+
+        def decorator(fn) -> Task:
+            wrapped = Task(fn, app=self, name=name, retries=retries)
+            if wrapped.name in self._tasks:
+                raise ValueError(f"Task '{wrapped.name}' is already registered")
+            self._tasks[wrapped.name] = wrapped
+            return wrapped
+
+        # 没加括号（@app.task）：func 直接拿到了被装饰函数，立刻包装并返回
+        if func is not None:
+            return decorator(func)
+        # 加了括号（@app.task() 或 @app.task(retries=3)）：把内层装饰器返回出去接函数
+        return decorator
+
+    def get_task(self, name: str) -> Task:
+        """按任务名查找已注册的 Task，不存在时抛出 KeyError。"""
+        return self._tasks[name]
