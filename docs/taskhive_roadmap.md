@@ -339,3 +339,5 @@ app.shutdown()         # 等待已提交的任务执行完，再退出
 | M0.3 | 2026-12-12 | 2026-12-12 | 打通 `Task.delay()` 非阻塞提交与 `AsyncResult` 返回 |
 | M0.4 | 2026-12-12 | 2026-12-12 | 完成手写线程池 `ManualThreadPoolExecutor`（`Queue + Thread`）与异常隔离 |
 | M0.5 | 2026-12-11 | 2026-12-11 | 完成 `AsyncResult`（Task 3）：状态流转、阻塞等待超时与异常重抛 |
+| M0.6 | 2026-12-15 | 2026-12-15 | 完成本地失败自动重试（Task 5）：按 `retries` 重试，耗尽才写入 `FAILURE` |
+| M0.7 | 2026-12-15 | 2026-12-15 | 完成优雅关闭 `shutdown(wait=True)` 与 `with TaskHive()` 上下文管理器（Task 6） |

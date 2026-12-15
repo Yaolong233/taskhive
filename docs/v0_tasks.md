@@ -108,7 +108,7 @@ tests/
 
 ---
 
-### [ ] Task 5：本地失败自动重试（对应 M0.6）
+### [x] Task 5：本地失败自动重试（对应 M0.6）
 
 - **涉及文件**：`src/taskhive/sdk/executor.py`、`tests/test_v0_lifecycle.py`
 - **对应八股**：
@@ -123,7 +123,7 @@ tests/
 
 ---
 
-### [ ] Task 6：优雅关闭与上下文管理器（对应 M0.7）
+### [x] Task 6：优雅关闭与上下文管理器（对应 M0.7）
 
 - **涉及文件**：`src/taskhive/sdk/executor.py`、`src/taskhive/sdk/app.py`、`tests/test_v0_lifecycle.py`
 - **对应八股**：

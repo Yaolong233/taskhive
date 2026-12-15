@@ -53,3 +53,15 @@ class TaskHive:
     def _submit(self, task: Task, *args, **kwargs) -> AsyncResult:
         """内部提交入口：将任务交给后台执行器排队执行。"""
         return self._executor.submit(task, *args, **kwargs)
+
+    def shutdown(self, wait: bool = True) -> None:
+        """优雅关闭后台执行器：停止接收新任务，wait=True 时等待已提交任务全部执行完成。"""
+        self._executor.shutdown(wait=wait)
+
+    def __enter__(self) -> "TaskHive":
+        """支持 with TaskHive() as app: 上下文管理器写法。"""
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb) -> None:
+        """退出 with 代码块时自动优雅关闭执行器，返回 None 不吞掉块内异常。"""
+        self.shutdown(wait=True)
